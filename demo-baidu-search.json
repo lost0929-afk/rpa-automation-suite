@@ -1,0 +1,55 @@
+{
+  "name": "百度搜索测试流程",
+  "description": "测试百度搜索功能",
+  "start_node": "node1",
+  "nodes": {
+    "node1": {
+      "id": "node1",
+      "type": "log",
+      "params": {
+        "message": "流程开始执行"
+      },
+      "next_node": "node2"
+    },
+    "node2": {
+      "id": "node2",
+      "type": "delay",
+      "params": {
+        "seconds": 2
+      },
+      "next_node": "node3"
+    },
+    "node3": {
+      "id": "node3",
+      "type": "open_url",
+      "params": {
+        "url": "https://www.baidu.com"
+      },
+      "next_node": "node4"
+    },
+    "node4": {
+      "id": "node4",
+      "type": "delay",
+      "params": {
+        "seconds": 3
+      },
+      "next_node": "node5"
+    },
+    "node5": {
+      "id": "node5",
+      "type": "log",
+      "params": {
+        "message": "百度页面打开成功"
+      },
+      "next_node": "node6"
+    },
+    "node6": {
+      "id": "node6",
+      "type": "message_box",
+      "params": {
+        "text": "流程执行完成！"
+      },
+      "next_node": ""
+    }
+  }
+}
