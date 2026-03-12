@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Form, Input, InputNumber, Select, Typography, Divider, Button } from 'antd';
+import { Form, Input, InputNumber, Select, Typography, Divider, Button, message } from 'antd';
 import { Graph, Node } from '@antv/x6';
 import { SaveOutlined } from '@ant-design/icons';
 
@@ -46,7 +46,7 @@ const nodeConfig: Record<string, Array<{
     { name: 'text', label: '输入内容', type: 'textarea', required: true },
   ],
   key_shortcut: [
-    { name: 'keys', label: '快捷键组合', type: 'input', required: true, placeholder: '例如: ctrl+c' },
+    { name: 'keys', label: '快捷键组合', type: 'input', required: true },
   ],
   open_url: [
     { name: 'url', label: '网址', type: 'input', required: true },
@@ -54,12 +54,12 @@ const nodeConfig: Record<string, Array<{
   excel_read: [
     { name: 'file', label: '文件路径', type: 'input', required: true },
     { name: 'sheet', label: '工作表名', type: 'input', required: true },
-    { name: 'cell', label: '单元格', type: 'input', required: true, placeholder: '例如: A1' },
+    { name: 'cell', label: '单元格', type: 'input', required: true },
   ],
   excel_write: [
     { name: 'file', label: '文件路径', type: 'input', required: true },
     { name: 'sheet', label: '工作表名', type: 'input', required: true },
-    { name: 'cell', label: '单元格', type: 'input', required: true, placeholder: '例如: A1' },
+    { name: 'cell', label: '单元格', type: 'input', required: true },
     { name: 'value', label: '写入值', type: 'input', required: true },
   ],
   word_replace: [

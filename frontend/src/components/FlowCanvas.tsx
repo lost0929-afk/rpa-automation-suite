@@ -139,14 +139,7 @@ const FlowCanvas: React.FC<FlowCanvasProps> = ({ onGraphReady, onNodeSelect }) =
           },
         },
       },
-      selecting: {
-        enabled: true,
-        rubberband: true,
-        showNodeSelectionBox: true,
-      },
-      snapline: true,
-      keyboard: true,
-      clipboard: true,
+
     });
 
     // 监听节点选中
