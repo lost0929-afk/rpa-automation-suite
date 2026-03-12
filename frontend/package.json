@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
-    "@antv/x6": "^3.1.6",
+    "@antv/x6": "^2.18.1",
     "@antv/x6-react-shape": "^3.0.1",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^6.9.1",

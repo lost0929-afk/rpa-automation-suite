@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
-import { Graph, Shape } from '@antv/x6';
+import { Graph } from '@antv/x6';
+import { Rect } from '@antv/x6/lib/shape';
 import { message } from 'antd';
 
 interface FlowCanvasProps {
@@ -8,7 +9,7 @@ interface FlowCanvasProps {
 }
 
 // 自定义节点
-const FlowNode = Shape.Rect.define({
+const FlowNode = Rect.define({
   constructorName: 'FlowNode',
   width: 180,
   height: 60,
@@ -69,7 +70,7 @@ const FlowCanvas: React.FC<FlowCanvasProps> = ({ onGraphReady, onNodeSelect }) =
   useEffect(() => {
     if (!containerRef.current) return;
 
-    const graph = new Graph({
+    const graph: Graph = new Graph({
       container: containerRef.current,
       width: containerRef.current.offsetWidth,
       height: containerRef.current.offsetHeight,
@@ -138,8 +139,6 @@ const FlowCanvas: React.FC<FlowCanvasProps> = ({ onGraphReady, onNodeSelect }) =
           },
         },
       },
-      resizing: true,
-      rotating: false,
       selecting: {
         enabled: true,
         rubberband: true,

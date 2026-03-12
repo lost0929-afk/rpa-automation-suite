@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Layout, Menu, Button, message } from 'antd';
-import { PlayCircleOutlined, SaveOutlined, ExportOutlined, FolderOpenOutlined } from '@ant-design/icons';
+
 import { Graph } from '@antv/x6';
 import NodePanel from './components/NodePanel';
 import PropertyPanel from './components/PropertyPanel';
@@ -72,7 +72,6 @@ const App: React.FC = () => {
         </div>
         <div>
           <Button 
-            icon={<FolderOpenOutlined />} 
             style={{ marginRight: 8 }}
             onClick={() => document.getElementById('fileInput')?.click()}
           >
@@ -101,7 +100,6 @@ const App: React.FC = () => {
             }}
           />
           <Button 
-            icon={<SaveOutlined />} 
             style={{ marginRight: 8 }}
             onClick={handleSave}
           >
@@ -109,14 +107,12 @@ const App: React.FC = () => {
           </Button>
           <Button 
             type="primary" 
-            icon={<PlayCircleOutlined />} 
             style={{ marginRight: 8 }}
             onClick={handleRun}
           >
             运行流程
           </Button>
           <Button 
-            icon={<ExportOutlined />}
             onClick={handleExport}
           >
             导出EXE

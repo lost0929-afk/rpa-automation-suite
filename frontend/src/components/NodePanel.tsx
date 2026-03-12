@@ -1,17 +1,5 @@
 import React from 'react';
 import { Collapse, Typography } from 'antd';
-import { 
-  FileTextOutlined, 
-  MouseOutlined, 
-  KeyboardOutlined, 
-  GlobeOutlined, 
-  FileExcelOutlined, 
-  FileWordOutlined, 
-  FilePdfOutlined,
-  ClockCircleOutlined,
-  MessageOutlined,
-  CodeOutlined
-} from '@ant-design/icons';
 import { Graph } from '@antv/x6';
 
 const { Panel } = Collapse;
@@ -25,48 +13,43 @@ interface NodePanelProps {
 const nodeGroups = [
   {
     name: '基础操作',
-    icon: <FileTextOutlined />,
     nodes: [
-      { type: 'log', label: '打印日志', icon: <MessageOutlined /> },
-      { type: 'delay', label: '等待', icon: <ClockCircleOutlined /> },
-      { type: 'run_command', label: '执行命令', icon: <CodeOutlined /> },
-      { type: 'message_box', label: '弹窗提示', icon: <MessageOutlined /> },
+      { type: 'log', label: '打印日志' },
+      { type: 'delay', label: '等待' },
+      { type: 'run_command', label: '执行命令' },
+      { type: 'message_box', label: '弹窗提示' },
     ]
   },
   {
     name: '鼠标操作',
-    icon: <MouseOutlined />,
     nodes: [
-      { type: 'mouse_move', label: '鼠标移动', icon: <MouseOutlined /> },
-      { type: 'mouse_click', label: '鼠标点击', icon: <MouseOutlined /> },
-      { type: 'mouse_double_click', label: '鼠标双击', icon: <MouseOutlined /> },
-      { type: 'mouse_right_click', label: '右键点击', icon: <MouseOutlined /> },
-      { type: 'window_active', label: '激活窗口', icon: <FileTextOutlined /> },
+      { type: 'mouse_move', label: '鼠标移动' },
+      { type: 'mouse_click', label: '鼠标点击' },
+      { type: 'mouse_double_click', label: '鼠标双击' },
+      { type: 'mouse_right_click', label: '右键点击' },
+      { type: 'window_active', label: '激活窗口' },
     ]
   },
   {
     name: '键盘操作',
-    icon: <KeyboardOutlined />,
     nodes: [
-      { type: 'key_input', label: '输入文本', icon: <KeyboardOutlined /> },
-      { type: 'key_shortcut', label: '快捷键', icon: <KeyboardOutlined /> },
+      { type: 'key_input', label: '输入文本' },
+      { type: 'key_shortcut', label: '快捷键' },
     ]
   },
   {
     name: '浏览器操作',
-    icon: <GlobeOutlined />,
     nodes: [
-      { type: 'open_url', label: '打开网址', icon: <GlobeOutlined /> },
+      { type: 'open_url', label: '打开网址' },
     ]
   },
   {
     name: 'Office操作',
-    icon: <FileExcelOutlined />,
     nodes: [
-      { type: 'excel_read', label: 'Excel读取', icon: <FileExcelOutlined /> },
-      { type: 'excel_write', label: 'Excel写入', icon: <FileExcelOutlined /> },
-      { type: 'word_replace', label: 'Word替换', icon: <FileWordOutlined /> },
-      { type: 'pdf_read', label: 'PDF读取', icon: <FilePdfOutlined /> },
+      { type: 'excel_read', label: 'Excel读取' },
+      { type: 'excel_write', label: 'Excel写入' },
+      { type: 'word_replace', label: 'Word替换' },
+      { type: 'pdf_read', label: 'PDF读取' },
     ]
   }
 ];
@@ -92,11 +75,7 @@ const NodePanel: React.FC<NodePanelProps> = ({ graph }) => {
         {nodeGroups.map((group, groupIndex) => (
           <Panel 
             key={groupIndex} 
-            header={
-              <span>
-                {group.icon} {group.name}
-              </span>
-            }
+            header={group.name}
           >
             {group.nodes.map((node, nodeIndex) => (
               <div
@@ -114,7 +93,6 @@ const NodePanel: React.FC<NodePanelProps> = ({ graph }) => {
                   gap: '8px'
                 }}
               >
-                {node.icon}
                 <span>{node.label}</span>
               </div>
             ))}
