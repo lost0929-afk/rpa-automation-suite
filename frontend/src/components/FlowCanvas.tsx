@@ -105,6 +105,8 @@ const FlowCanvas: React.FC<FlowCanvasProps> = ({ onGraphReady, onNodeSelect }) =
         anchor: 'center',
         connectionPoint: 'anchor',
         allowBlank: false,
+        allowLoop: false,
+        allowMulti: false,
         snap: {
           radius: 20,
         },
@@ -115,17 +117,33 @@ const FlowCanvas: React.FC<FlowCanvasProps> = ({ onGraphReady, onNodeSelect }) =
                 stroke: '#5F95FF',
                 strokeWidth: 2,
                 targetMarker: {
-                  name: 'block',
-                  width: 12,
-                  height: 8,
+                  name: 'classic',
+                  size: 8,
                 },
               },
             },
             zIndex: 0,
+            labels: [
+              {
+                position: 0.5,
+                attrs: {
+                  label: {
+                    text: '→',
+                    fontSize: 14,
+                    fill: '#5F95FF',
+                  },
+                },
+              },
+            ],
           });
         },
-        validateConnection({ targetMagnet }) {
-          return !!targetMagnet;
+        validateConnection({ sourceCell, targetCell, sourceMagnet, targetMagnet }) {
+          // 只能从底部端口连接到顶部端口，保证流程顺序
+          if (sourceMagnet?.getAttribute('port-group') !== 'bottom') return false;
+          if (targetMagnet?.getAttribute('port-group') !== 'top') return false;
+          // 不允许循环连接
+          if (sourceCell === targetCell) return false;
+          return true;
         },
       },
       highlighting: {
