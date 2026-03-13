@@ -1,0 +1,5 @@
+RPA Demo 使用说明:
+1. 执行流程: rpa-demo.exe -flow 流程文件.json
+2. 打包为独立EXE: rpa-demo.exe -build 流程文件.json -output 输出.exe
+
+示例流程格式见 demo-flow.json
